@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SrPerril • Mis Enlaces</title>
+  <meta name="description" content="Enlaces personales, tiendas y proyectos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Fondo dinámico de la vista pública -->
+  <div id="page-bg" class="page-bg" aria-hidden="true"></div>
+
+  <!-- 1. VISTA PÚBLICA (Por defecto) -->
+  <main id="public-view" class="public-stage">
+    <div id="public-card-mount" class="profile-shell"></div>
+  </main>
+
+  <!-- 2. MODO EDITOR VISUAL (#admin) -->
+  <div id="admin-view" class="admin-layout" hidden>
+    <header class="admin-topbar">
+      <div class="admin-brand">
+        <span class="admin-badge">EDITOR</span>
+        <h1 class="admin-title">MyLinks Studio</h1>
+        <span id="unsaved-indicator" class="unsaved-pill" hidden>Cambios sin publicar</span>
+      </div>
+
+      <div class="admin-actions">
+        <a href="#" id="btn-exit-admin" class="admin-btn admin-btn-ghost" title="Ver página pública">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Vista pública</span>
+        </a>
+        <button type="button" id="btn-github-settings" class="admin-btn admin-btn-ghost" title="Configurar repositorio y Token de GitHub">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>GitHub</span>
+        </button>
+        <button type="button" id="btn-publish" class="btn-publish">
+          <svg class="publish-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span id="publish-label">Publicar</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-columns">
+      <!-- Columna izquierda: Panel de edición visual -->
+      <aside class="editor-column">
+        <nav class="editor-tabs" role="tablist" aria-label="Secciones del editor">
+          <button type="button" role="tab" aria-selected="true" data-tab="links" class="editor-tab is-active">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Enlaces</span>
+            <span id="links-count-badge" class="tab-counter">2</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="design" class="editor-tab">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            <span>Diseño / Apariencia</span>
+          </button>
+        </nav>
+
+        <!-- PESTAÑA 1: ENLACES -->
+        <section id="panel-links" class="tab-panel" role="tabpanel">
+          <div class="panel-toolbar">
+            <div>
+              <h2 class="section-heading">Tus enlaces</h2>
+              <p class="section-sub">Combina botones anchos y tarjetas Bento. Se reorganizan automáticamente.</p>
+            </div>
+            <button type="button" id="btn-add-link" class="btn-add-link">
+              <span>+ Añadir enlace</span>
+            </button>
+          </div>
+
+          <div id="links-editor-list" class="links-editor-list"></div>
+        </section>
+
+        <!-- PESTAÑA 2: DISEÑO / APARIENCIA -->
+        <section id="panel-design" class="tab-panel" role="tabpanel" hidden>
+          <!-- Bloque Perfil -->
+          <div class="design-card">
+            <h3 class="design-card-title">Perfil y Cabecera</h3>
+
+            <div class="field-group">
+              <label for="inp-profile-name">Nombre de perfil</label>
+              <input type="text" id="inp-profile-name" class="text-input" placeholder="Ej. SrPerril" maxlength="60" />
+            </div>
+
+            <div class="field-group">
+              <label for="inp-profile-bio">Biografía breve</label>
+              <textarea id="inp-profile-bio" class="text-input textarea-input" rows="2" placeholder="Cuéntale al mundo quién eres o qué encontrarán aquí..." maxlength="180"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label>Avatar circular</label>
+              <div class="media-picker-row">
+                <img id="design-avatar-thumb" class="avatar-mini-preview" alt="Vista previa avatar" />
+                <div class="media-inputs">
+                  <input type="url" id="inp-avatar-url" class="text-input" placeholder="Pega una URL de imagen o sube un archivo..." />
+                  <div class="media-btn-row">
+                    <label class="mini-btn">
+                      <input type="file" id="inp-avatar-file" accept="image/*" hidden />
+                      <span>📁 Subir imagen</span>
+                    </label>
+                    <button type="button" id="btn-reset-avatar" class="mini-btn">Restaurar avatar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>Banner superior</label>
+              <div class="segmented-control" id="banner-mode-control">
+                <button type="button" data-banner-mode="gradient" class="seg-btn is-active">Degradado</button>
+                <button type="button" data-banner-mode="solid" class="seg-btn">Color</button>
+                <button type="button" data-banner-mode="image" class="seg-btn">Imagen</button>
+              </div>
+
+              <!-- Opciones Degradado Banner -->
+              <div id="banner-opt-gradient" class="banner-subopt">
+                <div class="preset-swatches" id="banner-gradient-presets">
+                  <button type="button" class="swatch-btn" data-grad="linear-gradient(135deg, #13C1AC 0%, #FF7A3D 52%, #FFD166 100%)" style="background: linear-gradient(135deg, #13C1AC 0%, #FF7A3D 52%, #FFD166 100%)" title="Tropical Sunset"></button>
+                  <button type="button" class="swatch-btn" data-grad="linear-gradient(135deg, #6366F1 0%, #EC4899 55%, #F97316 100%)" style="background: linear-gradient(135deg, #6366F1 0%, #EC4899 55%, #F97316 100%)" title="Cyber Pop"></button>
+                  <button type="button" class="swatch-btn" data-grad="linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%)" style="background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%)" title="Midnight Slate"></button>
+                  <button type="button" class="swatch-btn" data-grad="linear-gradient(135deg, #10B981 0%, #06B6D4 55%, #3B82F6 100%)" style="background: linear-gradient(135deg, #10B981 0%, #06B6D4 55%, #3B82F6 100%)" title="Mint Ocean"></button>
+                  <button type="button" class="swatch-btn" data-grad="linear-gradient(135deg, #FF5E62 0%, #FF9966 100%)" style="background: linear-gradient(135deg, #FF5E62 0%, #FF9966 100%)" title="Coral Punch"></button>
+                  <button type="button" class="swatch-btn" data-grad="linear-gradient(135deg, #A855F7 0%, #3B82F6 50%, #2DD4BF 100%)" style="background: linear-gradient(135deg, #A855F7 0%, #3B82F6 50%, #2DD4BF 100%)" title="Aurora"></button>
+                </div>
+              </div>
+
+              <!-- Opciones Color Sólido Banner -->
+              <div id="banner-opt-solid" class="banner-subopt" hidden>
+                <div class="color-picker-inline">
+                  <input type="color" id="inp-banner-color" value="#FF6B35" />
+                  <span id="val-banner-color" class="color-hex">#FF6B35</span>
+                </div>
+              </div>
+
+              <!-- Opciones Imagen Banner -->
+              <div id="banner-opt-image" class="banner-subopt" hidden>
+                <input type="url" id="inp-banner-url" class="text-input" placeholder="URL de imagen para el banner..." />
+                <div class="media-btn-row" style="margin-top: 8px;">
+                  <label class="mini-btn">
+                    <input type="file" id="inp-banner-file" accept="image/*" hidden />
+                    <span>📁 Subir imagen de banner</span>
+                  </label>
+                  <button type="button" id="btn-clear-banner-img" class="mini-btn">Quitar imagen</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque Estilo Visual -->
+          <div class="design-card">
+            <h3 class="design-card-title">Estilo Visual</h3>
+            <div class="style-cards-grid" id="visual-style-selector">
+              <button type="button" data-style="neobrutalism" class="style-choice-card is-selected">
+                <div class="style-preview-box preview-neo">
+                  <span>Aa</span>
+                </div>
+                <div class="style-choice-info">
+                  <strong>Neobrutalism</strong>
+                  <small>Borde oscuro y sombra sólida desplazada</small>
+                </div>
+              </button>
+
+              <button type="button" data-style="glassmorphism" class="style-choice-card">
+                <div class="style-preview-box preview-glass">
+                  <span>Aa</span>
+                </div>
+                <div class="style-choice-info">
+                  <strong>Glassmorphism</strong>
+                  <small>Cristal translúcido con desenfoque suave</small>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bloque Fondo y Colores -->
+          <div class="design-card">
+            <h3 class="design-card-title">Fondo y Colores</h3>
+
+            <div class="field-group">
+              <label>Tipo de fondo</label>
+              <div class="segmented-control" id="bg-mode-control">
+                <button type="button" data-bg-mode="animated" class="seg-btn is-active">Degradado animado</button>
+                <button type="button" data-bg-mode="solid" class="seg-btn">Color sólido</button>
+              </div>
+            </div>
+
+            <div id="bg-opt-animated" class="field-group">
+              <label>Colores del degradado animado</label>
+              <div class="preset-swatches" id="bg-gradient-presets" style="margin-bottom: 10px;">
+                <button type="button" class="swatch-btn" data-g1="#FFE8D6" data-g2="#D8F3DC" data-g3="#E0E7FF" style="background: linear-gradient(135deg, #FFE8D6, #D8F3DC, #E0E7FF)" title="Pastel Brisa"></button>
+                <button type="button" class="swatch-btn" data-g1="#0F172A" data-g2="#1E1B4B" data-g3="#134E4A" style="background: linear-gradient(135deg, #0F172A, #1E1B4B, #134E4A)" title="Noche Aurora"></button>
+                <button type="button" class="swatch-btn" data-g1="#FCE7F3" data-g2="#FEF3C7" data-g3="#DBEAFE" style="background: linear-gradient(135deg, #FCE7F3, #FEF3C7, #DBEAFE)" title="Algodón Pop"></button>
+                <button type="button" class="swatch-btn" data-g1="#311042" data-g2="#7C2D12" data-g3="#1E293B" style="background: linear-gradient(135deg, #311042, #7C2D12, #1E293B)" title="Atardecer Oscuro"></button>
+                <button type="button" class="swatch-btn" data-g1="#DCFCE7" data-g2="#CCFBF1" data-g3="#FEF9C3" style="background: linear-gradient(135deg, #DCFCE7, #CCFBF1, #FEF9C3)" title="Lima Menta"></button>
+              </div>
+              <div class="triple-color-row">
+                <div class="color-picker-inline">
+                  <input type="color" id="inp-bg-grad1" value="#FFE8D6" />
+                  <span>Tono 1</span>
+                </div>
+                <div class="color-picker-inline">
+                  <input type="color" id="inp-bg-grad2" value="#D8F3DC" />
+                  <span>Tono 2</span>
+                </div>
+                <div class="color-picker-inline">
+                  <input type="color" id="inp-bg-grad3" value="#E0E7FF" />
+                  <span>Tono 3</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="bg-opt-solid" class="field-group" hidden>
+              <label for="inp-bg-color">Color de fondo</label>
+              <div class="color-picker-inline">
+                <input type="color" id="inp-bg-color" value="#FBF7F0" />
+                <span id="val-bg-color" class="color-hex">#FBF7F0</span>
+              </div>
+            </div>
+
+            <div class="dual-color-grid">
+              <div class="field-group">
+                <label for="inp-btn-color">Color de botones / tarjetas</label>
+                <div class="color-picker-inline">
+                  <input type="color" id="inp-btn-color" value="#FFFFFF" />
+                  <span id="val-btn-color" class="color-hex">#FFFFFF</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="inp-accent-color">Color de acento / destacado</label>
+                <div class="color-picker-inline">
+                  <input type="color" id="inp-accent-color" value="#FF6B35" />
+                  <span id="val-accent-color" class="color-hex">#FF6B35</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque Utilidades JSON -->
+          <div class="design-card">
+            <h3 class="design-card-title">Copia de seguridad local</h3>
+            <p class="section-sub" style="margin-bottom: 10px;">Exporta o importa tu archivo <code>data.json</code> manualmente cuando quieras.</p>
+            <div class="media-btn-row">
+              <button type="button" id="btn-export-json" class="mini-btn">⬇️ Descargar data.json</button>
+              <label class="mini-btn">
+                <input type="file" id="inp-import-json" accept="application/json,.json" hidden />
+                <span>⬆️ Importar data.json</span>
+              </label>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Columna derecha: Vista previa móvil en tiempo real -->
+      <section class="preview-column" aria-label="Vista previa móvil en tiempo real">
+        <div class="preview-header-label">
+          <span class="live-dot"></span>
+          <span>Vista previa móvil en tiempo real</span>
+        </div>
+        <div class="phone-mockup">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div id="preview-screen" class="phone-screen">
+            <div id="preview-bg" class="preview-bg" aria-hidden="true"></div>
+            <div id="preview-card-mount" class="profile-shell is-preview"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 3. MODAL DE CONFIGURACIÓN GITHUB / TOKEN -->
+  <div id="github-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">Publicar directo en GitHub</h2>
+          <p class="modal-subtitle">Se actualizará <code>data.json</code> mediante la API REST oficial de GitHub.</p>
+        </div>
+        <button type="button" id="btn-close-modal" class="icon-close-btn" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <form id="github-config-form" class="modal-body">
+        <div class="field-group">
+          <label for="gh-token">Personal Access Token de GitHub <span class="req">*</span></label>
+          <div class="token-input-wrap">
+            <input type="password" id="gh-token" class="text-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx o github_pat_..." autocomplete="off" required />
+            <button type="button" id="btn-toggle-token" class="mini-btn" title="Mostrar u ocultar token">👁️</button>
+          </div>
+          <small class="field-hint">
+            Se guarda únicamente en el <code>localStorage</code> de tu navegador. Necesita permiso <strong>Contents: Read &amp; Write</strong> (o scope <code>repo</code>) sobre el repositorio.
+          </small>
+        </div>
+
+        <details class="repo-details">
+          <summary>Ajustes del repositorio (preconfigurado: SrPerril/mylinks)</summary>
+          <div class="repo-grid">
+            <div class="field-group">
+              <label for="gh-owner">Usuario / Owner</label>
+              <input type="text" id="gh-owner" class="text-input" value="SrPerril" required />
+            </div>
+            <div class="field-group">
+              <label for="gh-repo">Repositorio</label>
+              <input type="text" id="gh-repo" class="text-input" value="mylinks" required />
+            </div>
+            <div class="field-group">
+              <label for="gh-branch">Rama</label>
+              <input type="text" id="gh-branch" class="text-input" value="main" required />
+            </div>
+            <div class="field-group">
+              <label for="gh-path">Archivo</label>
+              <input type="text" id="gh-path" class="text-input" value="data.json" required />
+            </div>
+          </div>
+        </details>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-clear-token" class="admin-btn admin-btn-ghost danger-text">Borrar token local</button>
+          <div class="modal-footer-right">
+            <button type="button" id="btn-cancel-modal" class="admin-btn admin-btn-ghost">Cancelar</button>
+            <button type="submit" id="btn-save-github" class="btn-publish">Guardar ajuste</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR DE NOTIFICACIONES (TOASTS) -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
